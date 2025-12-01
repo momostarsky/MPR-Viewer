@@ -96,18 +96,18 @@ class OrthoViewer(VtkViewer):
     # Add text
     def add_text_actor(self, text:str, position:list):
         ## Label Text Actor
-        textActor = vtkTextActor() 
-        textActor.SetInput(text)
-        textActor.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
-        textActor.GetPositionCoordinate().SetValue(position[0], position[1])
-        textActor.GetTextProperty().SetFontSize(18)
-        textActor.GetTextProperty().SetColor(0.8, 0.8, 0)
-        textActor.GetTextProperty().SetShadow(1)
-        textActor.GetTextProperty().SetJustificationToCentered()
-        textActor.GetTextProperty().SetVerticalJustificationToCentered()
-        textActor.GetTextProperty().SetFontFamilyToTimes()
-        textActor.GetTextProperty().SetBold(1)
-        self.renderer.AddActor2D(textActor)
+        text_actor = vtkTextActor()
+        text_actor.SetInput(text)
+        text_actor.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
+        text_actor.GetPositionCoordinate().SetValue(position[0], position[1])
+        text_actor.GetTextProperty().SetFontSize(18)
+        text_actor.GetTextProperty().SetColor(0.8, 0.8, 0)
+        text_actor.GetTextProperty().SetShadow(1)
+        text_actor.GetTextProperty().SetJustificationToCentered()
+        text_actor.GetTextProperty().SetVerticalJustificationToCentered()
+        text_actor.GetTextProperty().SetFontFamilyToTimes()
+        text_actor.GetTextProperty().SetBold(1)
+        self.renderer.AddActor2D(text_actor)
     
     # Add directions text
     def add_directions_text(self, list_of_directions:list):

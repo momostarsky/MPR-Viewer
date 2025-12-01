@@ -149,7 +149,7 @@ class QtOrthoViewer(QtViewer):
 
     # Play/Pause button function    
     def play_pause_btn(self):
-        if self.status == False:
+        if not self.status:
             self.play_slices()
         else:
             self.pause_slices()
