@@ -1,5 +1,5 @@
 # VTK
-from vtk import *
+# from vtk import *
 from VtkViewer import *
 from CommandSliceSelect import *
 
