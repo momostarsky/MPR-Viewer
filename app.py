@@ -109,8 +109,8 @@ class MainWindow(QtWidgets.QMainWindow):
         self.QtSegmentationViewer.render()
 
     # Close the application
-    def closeEvent(self, QCloseEvent):
-        super().closeEvent(QCloseEvent)
+    def closeEvent(self, q_close_event):
+        super().closeEvent(q_close_event)
         self.QtAxialOrthoViewer.close()
         self.QtCoronalOrthoViewer.close()
         self.QtSagittalOrthoViewer.close()

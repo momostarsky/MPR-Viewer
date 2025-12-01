@@ -2,11 +2,18 @@
 from vtk import *
 from CommandSliceSelect import *
 
-class VtkBase():
+class VtkBase:
     
     # Constructor
     def __init__(self) -> None:
-        
+
+
+        # 初始化 scalerRange 和其他相关变量
+        self.scalerRange = [0, 1]
+        self.imageDimensions = (0, 0, 0)
+        self.bounds = (0, 0, 0, 0, 0, 0)
+
+
         ## Reader
         self.imageReader = vtkMetaImageReader()
         temp_path = "./temp/out.mhd"
@@ -63,7 +70,7 @@ class VtkBase():
         self.resliceCursor = vtkResliceCursor()
         self.resliceCursor.SetThickMode(0)
         self.resliceCursor.SetImage(self.imageBlend.GetOutput())
-        self.resliceCursor.SetCenter(self.imageBlend.GetOutput().GetCenter())
+        self.resliceCursor.SetCenter(*self.imageBlend.GetOutput().GetCenter())
        
         ## Command Slice Select
         self.commandSliceSelect = CommandSliceSelect()
