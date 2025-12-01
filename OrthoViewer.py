@@ -6,8 +6,8 @@ from CommandSliceSelect import *
 class OrthoViewer(VtkViewer):
 
     # Constructor
-    def __init__(self, vtkBaseClass:VtkBase, orientation, label:str="Orthogonal Viewer"):
-        super(OrthoViewer, self).__init__(label=label, vtkBaseClass=vtkBaseClass)
+    def __init__(self, vtk_base_class:VtkBase, orientation, label:str= "Orthogonal Viewer"):
+        super(OrthoViewer, self).__init__(label=label, vtk_base_class=vtk_base_class)
 
         # Properties
         self.orientation = orientation

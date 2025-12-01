@@ -9,8 +9,8 @@ from VtkViewer import *
 class SegmentationViewer(VtkViewer):
 
     # Constructor
-    def __init__(self, vtkBaseClass:VtkBase, label:str="Segmentation Viewer"):
-        super(SegmentationViewer, self).__init__(label=label, vtkBaseClass=vtkBaseClass)                           
+    def __init__(self, vtk_base_class:VtkBase, label:str= "Segmentation Viewer"):
+        super(SegmentationViewer, self).__init__(label=label, vtk_base_class=vtk_base_class)
         
         self.picker = self.vtkBaseClass.picker
         self.property = self.vtkBaseClass.property

@@ -1,6 +1,6 @@
 # ignore pylint
 # pylint: disable-msg=E0611,E0602
-import numpy as np
+# import numpy as np
 from VtkBase import VtkBase
 
 from vtk import *
@@ -15,12 +15,12 @@ SLICE_ORIENTATION_XY  = vtk.vtkResliceImageViewer.SLICE_ORIENTATION_XY
 class VtkViewer(QVTKRenderWindowInteractor):
 
     # Constructor
-    def __init__(self, label:str, vtkBaseClass:VtkBase):
+    def __init__(self, label:str, vtk_base_class:VtkBase):
         super(VtkViewer, self).__init__()
         
         # Properties
         self.label = label
-        self.vtkBaseClass = vtkBaseClass
+        self.vtkBaseClass = vtk_base_class
         
         # Vtk Stuff
         ## Reader

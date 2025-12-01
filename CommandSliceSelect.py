@@ -20,14 +20,19 @@ class CommandSliceSelect(object):
             rcw = None
             
         if rcw:
-            rep = vtkResliceCursorLineRepresentation.SafeDownCast(rcw.GetRepresentation())
-            rc = rep.GetResliceCursorActor().GetCursorAlgorithm().GetResliceCursor()
-            for i in range(0,3):
-                # Update the image plane widget from the reslice cursor
-                polyDataAlgo = self.imagePlaneWidgets[i].GetPolyDataAlgorithm()
-                polyDataAlgo.SetNormal(rc.GetPlane(i).GetNormal())
-                polyDataAlgo.SetCenter(rc.GetPlane(i).GetOrigin())
-                self.imagePlaneWidgets[i].UpdatePlacement() # This is necessary to update the image plane widget
-                
-                # Update sliders                
-                self.sliders[i].setValue(int(self.resliceCursor.GetCenter()[i]))
+            rep_x = rcw.GetRepresentation()
+            if  isinstance(rep_x, vtkResliceCursorLineRepresentation):
+                rep = vtkResliceCursorLineRepresentation.SafeDownCast(rep_x)
+                rc = rep.GetResliceCursorActor().GetCursorAlgorithm().GetResliceCursor()
+                # 确保 self.resliceCursor 被正确初始化
+                if self.resliceCursor is None:
+                    self.resliceCursor = rc
+                for i in range(0,3):
+                    # Update the image plane widget from the reslice cursor
+                    poly_data_algo = self.imagePlaneWidgets[i].GetPolyDataAlgorithm()
+                    poly_data_algo.SetNormal(rc.GetPlane(i).GetNormal())
+                    poly_data_algo.SetCenter(rc.GetPlane(i).GetOrigin())
+                    self.imagePlaneWidgets[i].UpdatePlacement() # This is necessary to update the image plane widget
+
+                    # Update sliders
+                    self.sliders[i].setValue(int(self.resliceCursor.GetCenter()[i]))

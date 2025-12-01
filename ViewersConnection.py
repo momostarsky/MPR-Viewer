@@ -3,15 +3,15 @@ from OrthoViewer import *
 from SegmentationViewer import *
 from CommandSliceSelect import CommandSliceSelect
 
-class ViewersConnection():
+class ViewersConnection:
     
     # Constructor
-    def __init__(self, vtkBaseClass:VtkBase) -> None:
+    def __init__(self, vtk_base_class:VtkBase) -> None:
         # Properties
         self.commandSliceSelect = CommandSliceSelect()
         self.orthogonal_viewers = []
         self.segmentation_viewer = None
-        self.vtkBaseClass = vtkBaseClass
+        self.vtkBaseClass = vtk_base_class
         
     # Connect on data
     def connect_on_data(self):        
