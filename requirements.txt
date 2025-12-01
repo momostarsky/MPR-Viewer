@@ -1,0 +1,12 @@
+PyQt5>=5.15.0
+vtk>=9.0.0
+itk>=5.3.0
+numpy>=1.20.0
+pydicom>=2.3.0
+SimpleITK>=2.2.0
+matplotlib>=3.5.0
+scipy>=1.8.0
+pillow>=9.0.0
+PyQt5-Qt5==5.15.18
+PyQt5_sip==12.17.1
+pyqtdarktheme==0.1.7
