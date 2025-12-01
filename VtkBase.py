@@ -113,7 +113,7 @@ class VtkBase:
         
         ### Reslice Cursor        
         self.resliceCursor.SetImage(self.imageBlend.GetOutput())
-        self.resliceCursor.SetCenter(self.imageBlend.GetOutput().GetCenter())
+        self.resliceCursor.SetCenter(*self.imageBlend.GetOutput().GetCenter())
         
     # Update data information
     def update_data_information(self):

@@ -58,8 +58,8 @@ class VtkViewer(QVTKRenderWindowInteractor):
         self.render()
 
     # Destructor
-    def closeEvent(self, QCloseEvent):
-        super().closeEvent(QCloseEvent)
+    def close_event(self, QCloseEvent):
+        super().close_event(QCloseEvent)
         self.renderer.FastDelete()
         self.Finalize()
 

@@ -103,10 +103,10 @@ class MainWindow(QtWidgets.QMainWindow):
     
     # Render the data   
     def render_data(self):
-        self.QtAxialOrthoViewer.render()
-        self.QtCoronalOrthoViewer.render()
-        self.QtSagittalOrthoViewer.render()
-        self.QtSegmentationViewer.render()
+        self.QtAxialOrthoViewer.render_viewer()
+        self.QtCoronalOrthoViewer.render_viewer()
+        self.QtSagittalOrthoViewer.render_viewer()
+        self.QtSegmentationViewer.render_viewer()
 
     # Close the application
     def closeEvent(self, q_close_event):

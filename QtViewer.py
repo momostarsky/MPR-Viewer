@@ -11,12 +11,12 @@ class QtViewer(QWidget):
         self.viewer = None
         
     # Destructor
-    def closeEvent(self, QCloseEvent):
-        super().closeEvent(QCloseEvent)
+    def closeEvent(self, q_close_event):
+        super().closeEvent(q_close_event)
         self.viewer.Finalize()
 
     # Initialize the UI
-    def _init_UI(self):
+    def _init_ui(self):
         # Set up the layouts
         self.mainLayout = QVBoxLayout()
         
@@ -39,5 +39,7 @@ class QtViewer(QWidget):
         self.viewer.connect_on_data(path)
     
     # Render the viewer
-    def render(self):
+    def render_viewer(self):
+        if self.viewer is None:
+            return
         self.viewer.render()

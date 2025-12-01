@@ -23,7 +23,7 @@ class QtOrthoViewer(QtViewer):
         self.viewer = OrthoViewer(vtkBaseClass, self.orientation, self.label)
 
         # Initialize the UI        
-        self._init_UI()
+        self._init_ui()
 
         # Thread
         self.thread = QThread()
@@ -33,8 +33,8 @@ class QtOrthoViewer(QtViewer):
         self.connect()
 
     # Initialize the UI
-    def _init_UI(self):
-        super()._init_UI()
+    def _init_ui(self):
+        super()._init_ui()
         
         # PyQt Stuff
         ## Slider

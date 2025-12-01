@@ -19,13 +19,13 @@ class QtSegmentationViewer(QtViewer):
         self.viewer = SegmentationViewer(vtkBaseClass, self.label)
 
         # Initialize the UI        
-        self._init_UI()
+        self._init_ui()
         
         # Connect signals and slots
         self.connect()
 
-    def _init_UI(self):
-        super()._init_UI()
+    def _init_ui(self):
+        super()._init_ui()
         
         # Set up the layout
         self.mainLayout.addItem(QSpacerItem(10,20))
